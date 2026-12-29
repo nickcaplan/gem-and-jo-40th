@@ -63,7 +63,6 @@
       radial-gradient(40% 30% at 82% 24%, rgba(216,180,95,.08), transparent 70%);
     z-index:0;
   }
-  #sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
   main{position:relative;z-index:1}
   .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
   .wide{max-width:980px}
@@ -96,10 +95,11 @@
     align-items:center;
     justify-content:flex-start;
     text-align:center;
-    padding:clamp(40px,7vh,76px) 24px clamp(34px,6vh,56px);
+    padding:clamp(34px,6vh,64px) 24px clamp(20px,4vh,34px);
     position:relative;
   }
-  .hero h1{margin:0;line-height:1;font-weight:400}
+  .hero h1{margin:18px 0 0;line-height:1;font-weight:400}
+  .hero h1 .names,.hero h1 .forty{display:block}
   .script{
     display:block;
     font-family:"Pinyon Script",cursive;
@@ -132,20 +132,6 @@
     color:var(--muted);
     font-style:italic;
   }
-  .cue{
-    margin-top:clamp(24px,4.5vh,38px);
-    color:var(--gold);
-    text-decoration:none;
-    font-family:var(--sans);
-    font-size:10.5px;
-    letter-spacing:.26em;
-    text-transform:uppercase;
-    display:flex;flex-direction:column;align-items:center;gap:10px;
-    opacity:.8;
-  }
-  .cue::after{content:"";display:block;width:1px;height:38px;background:linear-gradient(180deg,var(--gold),transparent);animation:drip 2.6s ease-in-out infinite}
-  @keyframes drip{0%,100%{opacity:.35;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
-  @media (prefers-reduced-motion: reduce){.cue::after{animation:none}}
 
   /* ---------- sections ---------- */
   section{padding:clamp(46px,11vw,104px) 0;position:relative}
@@ -170,6 +156,7 @@
     background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));
     padding:clamp(18px,4.8vw,26px) clamp(18px,4.8vw,28px) clamp(18px,4.8vw,26px);
   }
+  .glance{padding-top:clamp(18px,3.5vw,30px)}
   .facts{margin:0;display:grid}
   .fact{display:grid;gap:5px;padding:13px 0;border-bottom:1px solid var(--hair-soft)}
   .fact:first-child{padding-top:0}
@@ -236,6 +223,7 @@
 
   /* ---------- rsvp ---------- */
   .rsvp{max-width:620px;margin:0 auto}
+  .song-form{max-width:620px;margin:0 auto;display:grid;gap:20px}
   .rsvp-intro{margin:14px auto 0;max-width:34ch;color:var(--muted);font-style:italic;font-size:16.5px;line-height:1.5}
   .rsvp form{display:grid;gap:20px}
   .field{display:grid;gap:8px}
@@ -255,7 +243,6 @@
   input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,180,95,.16)}
   fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
   .choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .choice.three label:nth-child(3){grid-column:1 / -1}
   .choice label{
     display:flex;align-items:center;justify-content:center;gap:10px;
     border:1px solid rgba(216,180,95,.26);
@@ -295,28 +282,19 @@
 </style>
 </head>
 <body>
-<canvas id="sparkles" aria-hidden="true"></canvas>
 <main>
 
   <section class="hero">
-    <h1>
-      <span class="script gold-text">Forty</span>
-      <span class="sr-only">Gem and Jo's 40th birthday</span>
-    </h1>
-    <div class="ornament" aria-hidden="true"><span></span><i>◆</i><span></span></div>
     <p class="eyebrow">Please join us to celebrate</p>
-    <p class="names">Gem &amp; Jo's</p>
-    <p class="forty gold-text">40th Birthday</p>
-    <p class="hero-when">Saturday 6 February 2027 · from 7.30pm · Hideaway, Surbiton</p>
-    <a class="cue" href="#details">The details</a>
+    <h1>
+      <span class="names">Gem &amp; Jo's</span>
+      <span class="forty gold-text">40th Birthday</span>
+    </h1>
+    <div class="ornament" aria-hidden="true"><span></span><i>&#9670;</i><span></span></div>
   </section>
 
-  <section id="details">
+  <section id="details" class="glance">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">At a glance</p>
-        <h2>The details</h2>
-      </div>
       <div class="panel">
         <dl class="facts">
           <div class="fact">
@@ -333,7 +311,7 @@
           </div>
           <div class="fact">
             <dt>Song request</dt>
-            <dd>Add it in the <a class="inline-link" href="#rsvp">form below</a>. No RSVP needed.</dd>
+            <dd><a class="inline-link" href="#song">Send one below</a>, whether or not you've replied.</dd>
           </div>
         </dl>
         <p class="count-line" id="clock" role="timer" aria-live="off"><b id="d">--</b> days, <b id="h">--</b> hours, <b id="m">--</b> minutes to go</p>
@@ -355,7 +333,7 @@
         <div class="section-head">
           <p class="eyebrow">RSVP by Thursday 31 December</p>
           <h2 class="script-head gold-text">Will you be there?</h2>
-          <p class="rsvp-intro">Reply in a minute, or just send a song for the playlist.</p>
+          <p class="rsvp-intro">Reply in a minute. The playlist box is just below.</p>
         </div>
 
         <form id="rsvp-form" novalidate>
@@ -366,10 +344,9 @@
 
           <div class="field">
             <span class="legend" id="attending-label">Can you make it?</span>
-            <div class="choice three" role="radiogroup" aria-labelledby="attending-label">
+            <div class="choice" role="radiogroup" aria-labelledby="attending-label">
               <label><input type="radio" name="attending" value="yes" required><span>I'll be there</span></label>
               <label><input type="radio" name="attending" value="no" required><span>Sadly can't</span></label>
-              <label><input type="radio" name="attending" value="song" required><span>Just a song for the playlist</span></label>
             </div>
           </div>
 
@@ -402,13 +379,6 @@
             </div>
           </div>
 
-          <div id="song-fields" class="hidden">
-            <div class="field">
-              <label for="song">A song for the playlist <span class="optional" id="song-opt">(optional)</span></label>
-              <input type="text" id="song" name="song" placeholder="Artist and title">
-            </div>
-          </div>
-
           <button class="btn solid" type="submit" id="rsvp-submit" style="width:100%;margin-top:6px">Send RSVP</button>
           <p class="form-note" id="form-status" role="status"></p>
         </form>
@@ -417,6 +387,32 @@
           <p class="script gold-text">Thank you</p>
           <p id="thanks-line">Your RSVP is with Gem and Jo.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="song">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">For the playlist</p>
+        <h2>Send us a song</h2>
+        <p class="rsvp-intro">Whether you're coming or not, and even if you've already replied.</p>
+      </div>
+      <form id="song-form" class="song-form" novalidate>
+        <div class="field">
+          <label for="song-name">Your name</label>
+          <input type="text" id="song-name" name="name" autocomplete="name" required placeholder="First and last name">
+        </div>
+        <div class="field">
+          <label for="song-title">Your song</label>
+          <input type="text" id="song-title" name="song" required placeholder="Artist and title">
+        </div>
+        <button class="btn solid" type="submit" id="song-submit" style="width:100%;margin-top:6px">Send the song</button>
+        <p class="form-note" id="song-status" role="status"></p>
+      </form>
+      <div class="thanks hidden" id="song-thanks">
+        <p class="script gold-text">Thank you</p>
+        <p>Song received. It's with Gem and Jo for the playlist.</p>
       </div>
     </div>
   </section>
@@ -567,15 +563,10 @@
   var thanks = document.getElementById("thanks");
   var thanksLine = document.getElementById("thanks-line");
 
-  var songFields = document.getElementById("song-fields");
-  var songOpt = document.getElementById("song-opt");
   function setRoute(value){
     yesFields.classList.toggle("hidden", value !== "yes");
     noFields.classList.toggle("hidden", value !== "no");
-    songFields.classList.toggle("hidden", !(value === "yes" || value === "song"));
-    songOpt.classList.toggle("hidden", value === "song");
-    submit.textContent = value === "song" ? "Send the song"
-      : value === "no" ? "Send reply" : "Send RSVP";
+    submit.textContent = value === "no" ? "Send reply" : "Send RSVP";
   }
   form.addEventListener("change", function(e){
     if(e.target.name === "attending") setRoute(e.target.value);
@@ -602,11 +593,6 @@
     if(!form.reportValidity()) return;
     var payload = collect();
 
-    if(payload.attending === "song" && !(payload.song || "").trim()){
-      status.textContent = "Add a song first, then send.";
-      return;
-    }
-
     if(!RSVP_ENDPOINT) return;
 
     function showThanks(){
@@ -614,28 +600,20 @@
       thanks.classList.remove("hidden");
       thanksLine.textContent = payload.attending === "yes"
         ? "You're on the list. See you on 6 February."
-        : payload.attending === "song"
-        ? "Song received. It's with Gem and Jo for the playlist."
         : "Thank you for letting them know.";
     }
 
     submit.disabled = true;
     status.textContent = "Sending…";
 
-    var choice = payload.attending;
-    var going = choice === "yes";
-    var songOnly = choice === "song";
+    var going = payload.attending === "yes";
     var fields = {};
     fields[RSVP_FIELDS.name] = payload.name || "";
-    fields[RSVP_FIELDS.attending] = going ? "I'll be there"
-      : songOnly ? "Just sending a song" : "Sadly can't";
+    fields[RSVP_FIELDS.attending] = going ? "I'll be there" : "Sadly can't";
     if(going){
       fields[RSVP_FIELDS.guests] = payload.guests || "1";
       fields[RSVP_FIELDS.guest_names] = payload.guest_names || "";
       fields[RSVP_FIELDS.notes] = payload.notes || "";
-      fields[RSVP_FIELDS.song] = payload.song || "";
-    } else if(songOnly){
-      fields[RSVP_FIELDS.song] = payload.song || "";
     } else {
       fields[RSVP_FIELDS.message] = payload.message || "";
     }
@@ -653,57 +631,41 @@
     });
   });
 
-  /* ---------- gold sparkles ---------- */
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var canvas = document.getElementById("sparkles");
-  if(!reduce && canvas && canvas.getContext){
-    var ctx = canvas.getContext("2d");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var parts = [];
-    var W = 0, H = 0;
+  /* ---------- the song box, on its own ---------- */
+  var songForm = document.getElementById("song-form");
+  var songStatus = document.getElementById("song-status");
+  var songSubmit = document.getElementById("song-submit");
+  var songThanks = document.getElementById("song-thanks");
 
-    function size(){
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = Math.floor(W*dpr); canvas.height = Math.floor(H*dpr);
-      canvas.style.width = W+"px"; canvas.style.height = H+"px";
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      var count = Math.round(Math.min(70, Math.max(26, W/14)));
-      parts = [];
-      for(var i=0;i<count;i++){
-        parts.push({
-          x: Math.random()*W,
-          y: Math.random()*H,
-          r: Math.random()*1.5 + 0.4,
-          a: Math.random()*0.5 + 0.15,
-          vy: -(Math.random()*0.16 + 0.03),
-          vx: (Math.random()-0.5)*0.08,
-          tw: Math.random()*Math.PI*2,
-          ts: Math.random()*0.015 + 0.004
-        });
-      }
-    }
+  if(songForm){
+    songForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      songStatus.textContent = "";
+      if(!songForm.reportValidity()) return;
+      var data = new FormData(songForm);
+      var fields = {};
+      fields[RSVP_FIELDS.name] = (data.get("name") || "").trim();
+      fields[RSVP_FIELDS.attending] = "Just sending a song";
+      fields[RSVP_FIELDS.song] = (data.get("song") || "").trim();
+      if(!fields[RSVP_FIELDS.song]) return;
 
-    function draw(){
-      ctx.clearRect(0,0,W,H);
-      for(var i=0;i<parts.length;i++){
-        var p = parts[i];
-        p.y += p.vy; p.x += p.vx; p.tw += p.ts;
-        if(p.y < -6){ p.y = H + 6; p.x = Math.random()*W; }
-        if(p.x < -6) p.x = W + 6;
-        if(p.x > W + 6) p.x = -6;
-        var alpha = p.a * (0.55 + 0.45*Math.sin(p.tw));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-        ctx.fillStyle = "rgba(240,215,149," + alpha.toFixed(3) + ")";
-        ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
-
-    size(); draw();
-    var rt;
-    window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(size, 200); });
+      songSubmit.disabled = true;
+      songStatus.textContent = "Sending…";
+      fetch(RSVP_ENDPOINT, {
+        method:"POST",
+        mode:"no-cors",
+        headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+        body:new URLSearchParams(fields).toString()
+      }).then(function(){
+        songForm.classList.add("hidden");
+        songThanks.classList.remove("hidden");
+      }).catch(function(){
+        songSubmit.disabled = false;
+        songStatus.textContent = "That didn't send. Please try again in a moment.";
+      });
+    });
   }
+
 })();
 </script>
 </body>
