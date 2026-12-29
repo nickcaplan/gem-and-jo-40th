@@ -473,16 +473,22 @@
 
   /* ---------------------------------------------------------------
      RSVP delivery.
-     Set RSVP_EMAIL to the hosts' inbox and the form starts sending.
-     It posts to FormSubmit's free endpoint for that address (no account,
-     no plan), and falls back to opening the guest's mail app if the
-     request fails. While RSVP_EMAIL is empty the form stays closed, so
-     nobody can reply into nothing.
-     The first ever submission triggers a one-off activation email from
-     FormSubmit to that address; click the link in it once.
+     Replies post to a Google Form whose responses go into the spreadsheet
+     "Gem & Jo's 40th - RSVPs" in the hosts' Drive. No account, no plan.
+     The entry ids below are that form's question ids: if the form is
+     rebuilt, they change and this map has to change with it.
   --------------------------------------------------------------- */
-  var RSVP_EMAIL = "";
-  var RSVP_ENDPOINT = RSVP_EMAIL ? "https://formsubmit.co/ajax/" + encodeURIComponent(RSVP_EMAIL) : "";
+  var RSVP_FORM_ID = "1FAIpQLScaKiRXYWx9F_bGOd8JZ-wB3z3epBFqIUrluDaFd_nblRQ4yA";
+  var RSVP_ENDPOINT = "https://docs.google.com/forms/d/e/" + RSVP_FORM_ID + "/formResponse";
+  var RSVP_FIELDS = {
+    name: "entry.2045905213",
+    attending: "entry.1499469055",
+    guests: "entry.19313629",
+    guest_names: "entry.1547569781",
+    notes: "entry.2124322210",
+    song: "entry.307567446",
+    message: "entry.728774547"
+  };
 
   var START = Date.UTC(2027, 1, 6, 19, 30, 0); // Sat 6 Feb 2027, 7.30pm GMT
 
@@ -565,7 +571,7 @@
     }
   });
 
-  var unconfigured = !RSVP_ENDPOINT && !RSVP_EMAIL;
+  var unconfigured = !RSVP_ENDPOINT;
   if(unconfigured){
     submit.disabled = true;
     submit.style.opacity = ".45";
@@ -586,9 +592,7 @@
     if(!form.reportValidity()) return;
     var payload = collect();
 
-    if(!RSVP_EMAIL) return;
-
-    var subject = "RSVP: " + (payload.name||"") + " (" + (payload.attending === "yes" ? "yes" : "no") + ")";
+    if(!RSVP_ENDPOINT) return;
 
     function showThanks(){
       form.classList.add("hidden");
@@ -598,48 +602,32 @@
         : "Thank you for letting them know.";
     }
 
-    function mailFallback(){
-      var lines = ["Name: " + (payload.name||"")];
-      if(payload.attending === "yes"){
-        lines.push("Attending: yes, " + (payload.guests||"1") + " of us");
-        if(payload.guest_names) lines.push("Coming: " + payload.guest_names);
-        if(payload.notes) lines.push("Notes: " + payload.notes);
-        if(payload.song) lines.push("Song request: " + payload.song);
-      } else {
-        lines.push("Attending: no");
-        if(payload.message) lines.push("Message: " + payload.message);
-      }
-      window.location.href = "mailto:" + RSVP_EMAIL +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
-      status.textContent = "Your email app should open with your reply ready to send.";
-      submit.disabled = false;
-    }
-
     submit.disabled = true;
     status.textContent = "Sending…";
-    var body = {
-      _subject: subject,
-      _template: "table",
-      _captcha: "false",
-      name: payload.name || "",
-      attending: payload.attending === "yes" ? "Yes" : "No",
-      guests: payload.attending === "yes" ? (payload.guests || "1") : "",
-      guest_names: payload.guest_names || "",
-      notes: payload.notes || "",
-      song: payload.song || "",
-      message: payload.message || ""
-    };
+
+    var going = payload.attending === "yes";
+    var fields = {};
+    fields[RSVP_FIELDS.name] = payload.name || "";
+    fields[RSVP_FIELDS.attending] = going ? "I'll be there" : "Sadly can't";
+    if(going){
+      fields[RSVP_FIELDS.guests] = payload.guests || "1";
+      fields[RSVP_FIELDS.guest_names] = payload.guest_names || "";
+      fields[RSVP_FIELDS.notes] = payload.notes || "";
+      fields[RSVP_FIELDS.song] = payload.song || "";
+    } else {
+      fields[RSVP_FIELDS.message] = payload.message || "";
+    }
 
     fetch(RSVP_ENDPOINT, {
       method:"POST",
-      headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify(body)
-    }).then(function(r){
-      if(!r.ok) throw new Error("HTTP " + r.status);
+      mode:"no-cors",
+      headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+      body:new URLSearchParams(fields).toString()
+    }).then(function(){
       showThanks();
     }).catch(function(){
-      mailFallback();
+      submit.disabled = false;
+      status.textContent = "That didn't send. Please try again in a moment.";
     });
   });
 
