@@ -148,7 +148,7 @@
   @media (prefers-reduced-motion: reduce){.cue::after{animation:none}}
 
   /* ---------- sections ---------- */
-  section{padding:clamp(64px,13vw,116px) 0;position:relative}
+  section{padding:clamp(46px,11vw,104px) 0;position:relative}
   section + section{border-top:1px solid var(--hair-soft)}
   .section-head{text-align:center;margin:0 auto clamp(34px,7vw,52px)}
   .section-head h2{
@@ -164,37 +164,43 @@
     line-height:1.1;
   }
 
-  /* ---------- countdown ---------- */
-  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,2.4vw,22px);max-width:560px;margin:0 auto}
-  .unit{text-align:center;padding:clamp(10px,2.6vw,18px) 4px;border:1px solid var(--hair-soft);background:rgba(255,255,255,.014)}
-  .unit b{
-    display:block;
-    font-size:clamp(1.7rem,7.6vw,2.9rem);
-    font-weight:400;
-    font-variant-numeric:tabular-nums lining-nums;
-    letter-spacing:.02em;
-    line-height:1.1;
-  }
-  .unit span{display:block;margin-top:7px;font-family:var(--sans);font-size:clamp(10px,2.7vw,11px);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .countdown-note{text-align:center;margin:22px auto 0;font-style:italic;color:var(--muted);font-size:16px}
-
-  /* ---------- details ---------- */
-  .cards{display:grid;gap:16px;grid-template-columns:1fr}
-  @media (min-width:780px){.cards{grid-template-columns:repeat(3,1fr);gap:18px}}
-  .card{
+  /* ---------- at a glance ---------- */
+  .panel{
     border:1px solid var(--hair);
-    background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.008));
-    padding:26px 24px 24px;
-    text-align:center;
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));
+    padding:clamp(18px,4.8vw,26px) clamp(18px,4.8vw,28px) clamp(18px,4.8vw,26px);
   }
-  .card h3{margin:0 0 12px;font-family:var(--sans);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:400}
-  .card p{margin:0;font-size:19.5px;line-height:1.55;font-weight:500}
-  .card .sub{display:block;margin-top:8px;font-size:16px;color:var(--muted);font-style:italic;line-height:1.5}
-  .swatches{display:flex;justify-content:center;gap:12px;margin:14px 0 0}
-  .sw{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
+  .facts{margin:0;display:grid}
+  .fact{display:grid;gap:5px;padding:13px 0;border-bottom:1px solid var(--hair-soft)}
+  .fact:first-child{padding-top:0}
+  .fact dt{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:400}
+  .fact dd{margin:0;font-size:19px;line-height:1.45;font-weight:500}
+  .fact dd .soft{color:var(--muted);font-style:italic;font-weight:400;font-size:17px}
+  @media (min-width:620px){
+    .fact{grid-template-columns:108px 1fr;gap:20px;align-items:baseline;padding:15px 0}
+    .fact dt{padding-top:4px}
+  }
+  .swatches{display:inline-flex;gap:8px;margin-left:10px;vertical-align:middle}
+  .sw{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:block}
   .sw.black{background:#000;border-color:rgba(255,255,255,.4)}
   .sw.gold{background:linear-gradient(150deg,#f4e0a6,#c39a45)}
   .sw.silver{background:linear-gradient(150deg,#f2f4f6,#9aa3ab)}
+  .inline-link{color:var(--gold-bright);text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:1px}
+  .inline-link:hover{border-bottom-color:var(--gold)}
+  .count-line{
+    margin:16px 0 0;padding-top:15px;border-top:1px solid var(--hair-soft);
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+    font-size:17.5px;letter-spacing:.02em;color:var(--muted);
+  }
+  .count-line b{
+    color:var(--gold-bright);font-weight:600;font-style:normal;
+    font-size:19.5px;font-variant-numeric:tabular-nums lining-nums;
+  }
+  .glance-actions{display:grid;gap:10px;margin:16px 0 0}
+  .glance-actions.two{grid-template-columns:1fr}
+  @media (min-width:470px){.glance-actions.two{grid-template-columns:1fr 1fr}}
+  .glance-actions .btn{width:100%}
+  .glance-more{margin:16px 0 0;text-align:center;font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
 
   /* ---------- getting there ---------- */
   .map-frame{position:relative;display:block;border:1px solid var(--hair);padding:6px;background:rgba(255,255,255,.02);margin:0 0 26px;text-decoration:none}
@@ -229,6 +235,7 @@
 
   /* ---------- rsvp ---------- */
   .rsvp{max-width:620px;margin:0 auto}
+  .rsvp-intro{margin:14px auto 0;max-width:34ch;color:var(--muted);font-style:italic;font-size:16.5px;line-height:1.5}
   .rsvp form{display:grid;gap:20px}
   .field{display:grid;gap:8px}
   .field > label,.legend{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:400}
@@ -247,6 +254,7 @@
   input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,180,95,.16)}
   fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
   .choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .choice.three label:nth-child(3){grid-column:1 / -1}
   .choice label{
     display:flex;align-items:center;justify-content:center;gap:10px;
     border:1px solid rgba(216,180,95,.26);
@@ -299,52 +307,115 @@
     <p class="names">Gem &amp; Jo's</p>
     <p class="forty gold-text">40th Birthday</p>
     <p class="hero-when">Saturday 6 February 2027 · from 7.30pm · Hideaway, Surbiton</p>
-    <a class="cue" href="#countdown">The details</a>
-  </section>
-
-  <section id="countdown">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Counting down</p>
-        <h2 class="script-head gold-text">to the party</h2>
-      </div>
-      <div class="countdown" id="clock" role="timer" aria-live="off">
-        <div class="unit"><b id="d">--</b><span>days</span></div>
-        <div class="unit"><b id="h">--</b><span>hours</span></div>
-        <div class="unit"><b id="m">--</b><span>minutes</span></div>
-        <div class="unit"><b id="s">--</b><span>seconds</span></div>
-      </div>
-      <p class="countdown-note" id="countdown-note">Saturday 6 February 2027, 7.30pm</p>
-    </div>
+    <a class="cue" href="#details">The details</a>
   </section>
 
   <section id="details">
-    <div class="wrap wide">
+    <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">The details</p>
-        <h2>When, where, what to wear</h2>
+        <p class="eyebrow">At a glance</p>
+        <h2>The details</h2>
       </div>
-      <div class="cards">
-        <div class="card">
-          <h3>When</h3>
-          <p>Saturday 6 February 2027<br>from 7.30pm</p>
-        </div>
-        <div class="card">
-          <h3>Where</h3>
-          <p>Hideaway<br>Thames Ditton Marina<br>Portsmouth Road, Surbiton<br>KT6 5QD</p>
-        </div>
-        <div class="card">
-          <h3>Dress code</h3>
-          <p>Black, gold or silver</p>
-          <span class="sub">Smart</span>
-          <div class="swatches" aria-hidden="true">
-            <span class="sw black"></span><span class="sw gold"></span><span class="sw silver"></span>
+      <div class="panel">
+        <dl class="facts">
+          <div class="fact">
+            <dt>When</dt>
+            <dd>Saturday 6 February 2027<br><span class="soft">from 7.30pm</span></dd>
           </div>
+          <div class="fact">
+            <dt>Where</dt>
+            <dd>Hideaway, Thames Ditton Marina<br><span class="soft">Portsmouth Road, Surbiton KT6 5QD</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Dress code</dt>
+            <dd>Black, gold or silver <span class="soft">smart</span><span class="swatches" aria-hidden="true"><span class="sw black"></span><span class="sw gold"></span><span class="sw silver"></span></span></dd>
+          </div>
+          <div class="fact">
+            <dt>Song request</dt>
+            <dd>Add it in the <a class="inline-link" href="#rsvp">form below</a>. No RSVP needed.</dd>
+          </div>
+        </dl>
+        <p class="count-line" id="clock" role="timer" aria-live="off"><b id="d">--</b> days, <b id="h">--</b> hours, <b id="m">--</b> minutes to go</p>
+        <div class="glance-actions">
+          <a class="btn solid" href="#rsvp">RSVP by Thursday 31 December</a>
         </div>
+        <div class="glance-actions two">
+          <a class="btn" id="cal-google" href="#" target="_blank" rel="noopener">Add to calendar</a>
+          <button class="btn" id="cal-ics" type="button">Apple or Outlook</button>
+        </div>
+        <p class="glance-more"><a class="inline-link" href="#getting-there">Getting there, parking and trains</a></p>
       </div>
-      <div class="actions">
-        <a class="btn solid" id="cal-google" href="#" target="_blank" rel="noopener">Add to calendar</a>
-        <button class="btn" id="cal-ics" type="button">Apple or Outlook</button>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="wrap">
+      <div class="rsvp">
+        <div class="section-head">
+          <p class="eyebrow">RSVP by Thursday 31 December</p>
+          <h2 class="script-head gold-text">Will you be there?</h2>
+          <p class="rsvp-intro">Reply in a minute, or just send a song for the playlist.</p>
+        </div>
+
+        <form id="rsvp-form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required placeholder="First and last name">
+          </div>
+
+          <div class="field">
+            <span class="legend" id="attending-label">Can you make it?</span>
+            <div class="choice three" role="radiogroup" aria-labelledby="attending-label">
+              <label><input type="radio" name="attending" value="yes" required><span>I'll be there</span></label>
+              <label><input type="radio" name="attending" value="no" required><span>Sadly can't</span></label>
+              <label><input type="radio" name="attending" value="song" required><span>Just a song for the playlist</span></label>
+            </div>
+          </div>
+
+          <div id="yes-fields" class="hidden">
+            <div class="field" style="margin-bottom:20px">
+              <label for="guests">How many of you? <span class="optional">(including you)</span></label>
+              <select id="guests" name="guests">
+                <option value="1">Just me</option>
+                <option value="2">2 of us</option>
+                <option value="3">3 of us</option>
+                <option value="4">4 of us</option>
+                <option value="5">5 of us</option>
+                <option value="6">6 of us</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:20px">
+              <label for="names">Who's coming? <span class="optional">(optional)</span></label>
+              <input type="text" id="names" name="guest_names" placeholder="Names of everyone in your group">
+            </div>
+            <div class="field" style="margin-bottom:20px">
+              <label for="diet">Anything we should know? <span class="optional">(optional)</span></label>
+              <textarea id="diet" name="notes" placeholder="Allergies, dietary needs, anything else"></textarea>
+            </div>
+          </div>
+
+          <div id="no-fields" class="hidden">
+            <div class="field">
+              <label for="message">Send them a message <span class="optional">(optional)</span></label>
+              <textarea id="message" name="message" placeholder="A note for Gem and Jo"></textarea>
+            </div>
+          </div>
+
+          <div id="song-fields" class="hidden">
+            <div class="field">
+              <label for="song">A song for the playlist <span class="optional" id="song-opt">(optional)</span></label>
+              <input type="text" id="song" name="song" placeholder="Artist and title">
+            </div>
+          </div>
+
+          <button class="btn solid" type="submit" id="rsvp-submit" style="width:100%;margin-top:6px">Send RSVP</button>
+          <p class="form-note" id="form-status" role="status"></p>
+        </form>
+
+        <div class="thanks hidden" id="thanks">
+          <p class="script gold-text">Thank you</p>
+          <p id="thanks-line">Your RSVP is with Gem and Jo.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -381,73 +452,6 @@
       <div class="actions">
         <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hideaway%2C%20Thames%20Ditton%20Marina%2C%20Portsmouth%20Road%2C%20Surbiton%20KT6%205QD" target="_blank" rel="noopener">Directions</a>
         <a class="btn" href="https://maps.apple.com/?daddr=Hideaway%2C%20Thames%20Ditton%20Marina%2C%20Portsmouth%20Road%2C%20Surbiton%20KT6%205QD" target="_blank" rel="noopener">Apple Maps</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="rsvp">
-    <div class="wrap">
-      <div class="rsvp">
-        <div class="section-head">
-          <p class="eyebrow">RSVP by Thursday 31 December</p>
-          <h2 class="script-head gold-text">Will you be there?</h2>
-        </div>
-
-        <form id="rsvp-form" novalidate>
-          <div class="field">
-            <label for="name">Your name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required placeholder="First and last name">
-          </div>
-
-          <div class="field">
-            <span class="legend" id="attending-label">Can you make it?</span>
-            <div class="choice" role="radiogroup" aria-labelledby="attending-label">
-              <label><input type="radio" name="attending" value="yes" required><span>I'll be there</span></label>
-              <label><input type="radio" name="attending" value="no" required><span>Sadly can't</span></label>
-            </div>
-          </div>
-
-          <div id="yes-fields" class="hidden">
-            <div class="field" style="margin-bottom:20px">
-              <label for="guests">How many of you? <span class="optional">(including you)</span></label>
-              <select id="guests" name="guests">
-                <option value="1">Just me</option>
-                <option value="2">2 of us</option>
-                <option value="3">3 of us</option>
-                <option value="4">4 of us</option>
-                <option value="5">5 of us</option>
-                <option value="6">6 of us</option>
-              </select>
-            </div>
-            <div class="field" style="margin-bottom:20px">
-              <label for="names">Who's coming? <span class="optional">(optional)</span></label>
-              <input type="text" id="names" name="guest_names" placeholder="Names of everyone in your group">
-            </div>
-            <div class="field" style="margin-bottom:20px">
-              <label for="diet">Anything we should know? <span class="optional">(optional)</span></label>
-              <textarea id="diet" name="notes" placeholder="Allergies, dietary needs, anything else"></textarea>
-            </div>
-            <div class="field">
-              <label for="song">A song for the playlist <span class="optional">(optional)</span></label>
-              <input type="text" id="song" name="song" placeholder="Artist and title">
-            </div>
-          </div>
-
-          <div id="no-fields" class="hidden">
-            <div class="field">
-              <label for="message">Send them a message <span class="optional">(optional)</span></label>
-              <textarea id="message" name="message" placeholder="A note for Gem and Jo"></textarea>
-            </div>
-          </div>
-
-          <button class="btn solid" type="submit" id="rsvp-submit" style="width:100%;margin-top:6px">Send RSVP</button>
-          <p class="form-note" id="form-status" role="status"></p>
-        </form>
-
-        <div class="thanks hidden" id="thanks">
-          <p class="script gold-text">Thank you</p>
-          <p id="thanks-line">Your RSVP is with Gem and Jo.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -493,23 +497,22 @@
   var START = Date.UTC(2027, 1, 6, 19, 30, 0); // Sat 6 Feb 2027, 7.30pm GMT
 
   /* ---------- countdown ---------- */
-  var el = {d:document.getElementById("d"),h:document.getElementById("h"),m:document.getElementById("m"),s:document.getElementById("s")};
-  var note = document.getElementById("countdown-note");
-  function pad(n){return (n<10?"0":"")+n;}
+  var clock = document.getElementById("clock");
+  var el = {d:document.getElementById("d"),h:document.getElementById("h"),m:document.getElementById("m")};
+  var timer = null;
   function tick(){
     var diff = START - Date.now();
     if(diff <= 0){
-      el.d.textContent="00";el.h.textContent="00";el.m.textContent="00";el.s.textContent="00";
-      note.textContent="It's party time.";
+      if(timer){ clearInterval(timer); timer = null; }
+      clock.textContent = "It's party time.";
       return;
     }
     var sec = Math.floor(diff/1000);
     el.d.textContent = Math.floor(sec/86400);
-    el.h.textContent = pad(Math.floor(sec%86400/3600));
-    el.m.textContent = pad(Math.floor(sec%3600/60));
-    el.s.textContent = pad(sec%60);
+    el.h.textContent = Math.floor(sec%86400/3600);
+    el.m.textContent = Math.floor(sec%3600/60);
   }
-  tick(); setInterval(tick, 1000);
+  tick(); timer = setInterval(tick, 10000);
 
   /* ---------- add to calendar ---------- */
   var title = "Gem & Jo's 40th Birthday";
@@ -563,12 +566,18 @@
   var thanks = document.getElementById("thanks");
   var thanksLine = document.getElementById("thanks-line");
 
+  var songFields = document.getElementById("song-fields");
+  var songOpt = document.getElementById("song-opt");
+  function setRoute(value){
+    yesFields.classList.toggle("hidden", value !== "yes");
+    noFields.classList.toggle("hidden", value !== "no");
+    songFields.classList.toggle("hidden", !(value === "yes" || value === "song"));
+    songOpt.classList.toggle("hidden", value === "song");
+    submit.textContent = value === "song" ? "Send the song"
+      : value === "no" ? "Send reply" : "Send RSVP";
+  }
   form.addEventListener("change", function(e){
-    if(e.target.name === "attending"){
-      var yes = e.target.value === "yes";
-      yesFields.classList.toggle("hidden", !yes);
-      noFields.classList.toggle("hidden", yes);
-    }
+    if(e.target.name === "attending") setRoute(e.target.value);
   });
 
   var unconfigured = !RSVP_ENDPOINT;
@@ -592,6 +601,11 @@
     if(!form.reportValidity()) return;
     var payload = collect();
 
+    if(payload.attending === "song" && !(payload.song || "").trim()){
+      status.textContent = "Add a song first, then send.";
+      return;
+    }
+
     if(!RSVP_ENDPOINT) return;
 
     function showThanks(){
@@ -599,20 +613,27 @@
       thanks.classList.remove("hidden");
       thanksLine.textContent = payload.attending === "yes"
         ? "You're on the list. See you on 6 February."
+        : payload.attending === "song"
+        ? "Song received. It's with Gem and Jo for the playlist."
         : "Thank you for letting them know.";
     }
 
     submit.disabled = true;
     status.textContent = "Sending…";
 
-    var going = payload.attending === "yes";
+    var choice = payload.attending;
+    var going = choice === "yes";
+    var songOnly = choice === "song";
     var fields = {};
     fields[RSVP_FIELDS.name] = payload.name || "";
-    fields[RSVP_FIELDS.attending] = going ? "I'll be there" : "Sadly can't";
+    fields[RSVP_FIELDS.attending] = going ? "I'll be there"
+      : songOnly ? "Just sending a song" : "Sadly can't";
     if(going){
       fields[RSVP_FIELDS.guests] = payload.guests || "1";
       fields[RSVP_FIELDS.guest_names] = payload.guest_names || "";
       fields[RSVP_FIELDS.notes] = payload.notes || "";
+      fields[RSVP_FIELDS.song] = payload.song || "";
+    } else if(songOnly){
       fields[RSVP_FIELDS.song] = payload.song || "";
     } else {
       fields[RSVP_FIELDS.message] = payload.message || "";
