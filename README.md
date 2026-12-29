@@ -1,5 +1,7 @@
 # Gem & Jo's 40th Birthday
 
+Live at https://gemandjo.websitesbynick.co.uk/ (GitHub Pages, custom domain set on nickcaplan's Cloudflare DNS as a DNS-only CNAME to nickcaplan.github.io).
+
 The invite page for Gem and Jo's 40th: Saturday 6 February 2027, from 7.30pm at Hideaway, Thames Ditton Marina, Portsmouth Road, Surbiton KT6 5QD.
 
 Static site, no build step. `index.html` holds the markup, styles and script.
