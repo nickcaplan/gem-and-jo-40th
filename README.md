@@ -21,7 +21,7 @@ The form is complete and validated, but it does not send yet. Everything is cont
 var RSVP_EMAIL = "";   // the hosts' inbox
 ```
 
-Set it to the address Gem and Jo want replies at and the form starts sending. It posts to FormSubmit's free endpoint for that address (no account, no plan, 50 replies a month), with the guest's answers laid out as a small table in the email. If the request fails, it falls back to opening the guest's own mail app with the reply filled in, so nobody is stranded.
+Set it to the address Gem and Jo want replies at and the form starts sending. It posts to FormSubmit's free endpoint for that address (no account, no plan, no sign-up), with the guest's answers laid out as a small table in the email. If the request fails, it falls back to opening the guest's own mail app with the reply filled in, so nobody is stranded.
 
 While `RSVP_EMAIL` is empty the Send button is disabled and the page says RSVPs open shortly, so nobody can reply into nothing.
 
