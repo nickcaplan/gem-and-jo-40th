@@ -125,6 +125,16 @@
     font-weight:500;
     line-height:1.25;
   }
+  .hero-cta{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    width:100%;max-width:420px;margin:22px auto 0;
+  }
+  .hero-cta .btn{width:100%;min-height:50px;padding:13px 10px;gap:8px;font-size:11px;letter-spacing:.14em}
+  .hero-cta .btn .ico{width:17px;height:17px;flex:none}
+  .hero-note{
+    margin:11px 0 0;font-family:var(--sans);font-size:10.5px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  }
   .hero-when{
     margin:26px 0 0;
     font-size:clamp(15px,4.2vw,18px);
@@ -291,6 +301,17 @@
       <span class="forty gold-text">40th Birthday</span>
     </h1>
     <div class="ornament" aria-hidden="true"><span></span><i>&#9670;</i><span></span></div>
+    <div class="hero-cta">
+      <a class="btn solid" href="#rsvp">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.8 5.4h16.4v9.9a2.1 2.1 0 0 1-2.1 2.1H9.9L5.3 21v-3.6H3.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.9 9h8.2M7.9 12.2h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span>RSVP</span>
+      </a>
+      <a class="btn" href="#song">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.6 17.2V6.1l8.8-1.9v10.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="7.1" cy="17.6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="15.9" cy="15.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span>Send a song</span>
+      </a>
+    </div>
+    <p class="hero-note">RSVP by Thursday 31 December</p>
   </section>
 
   <section id="details" class="glance">
@@ -309,15 +330,8 @@
             <dt>Dress code</dt>
             <dd>Smart, in black, gold or silver<span class="swatches" aria-hidden="true"><span class="sw black"></span><span class="sw gold"></span><span class="sw silver"></span></span></dd>
           </div>
-          <div class="fact">
-            <dt>Song request</dt>
-            <dd><a class="inline-link" href="#song">Send one below</a>, whether or not you've replied.</dd>
-          </div>
         </dl>
         <p class="count-line" id="clock" role="timer" aria-live="off"><b id="d">--</b> <span id="du">days</span>, <b id="h">--</b> <span id="hu">hours</span>, <b id="m">--</b> <span id="mu">minutes</span> to go</p>
-        <div class="glance-actions">
-          <a class="btn solid" href="#rsvp">RSVP by Thursday 31 December</a>
-        </div>
         <div class="glance-actions two">
           <a class="btn" id="cal-google" href="#" target="_blank" rel="noopener">Add to calendar</a>
           <button class="btn" id="cal-ics" type="button">Apple or Outlook</button>
