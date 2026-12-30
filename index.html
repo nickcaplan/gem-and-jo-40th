@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gem &amp; Jo's 40th Birthday · Saturday 6th February 2027</title>
-<meta name="description" content="Join us to celebrate Gem &amp; Jo's 40th birthday. Saturday 6th February 2027, from 7.30pm at Hideaway, Thames Ditton Marina, Surbiton. RSVP by 31st December.">
+<meta name="description" content="Join us to celebrate Gem &amp; Jo's 40th birthday. Saturday 6th February 2027, from 7.30pm at Hideaway, Thames Ditton Marina, Surbiton.">
 <meta name="theme-color" content="#0a0908">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gemandjo.websitesbynick.co.uk/">
 <meta property="og:title" content="Gem &amp; Jo's 40th Birthday">
-<meta property="og:description" content="Saturday 6th February 2027, from 7.30pm · Hideaway, Surbiton · RSVP by 31st December">
+<meta property="og:description" content="Saturday 6th February 2027, from 7.30pm · Hideaway, Surbiton">
 <meta property="og:image" content="https://gemandjo.websitesbynick.co.uk/social-card-6.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -86,9 +86,6 @@
     background-clip:text;
     color:transparent;
   }
-  .ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0}
-  .ornament span{display:block;height:1px;width:min(84px,18vw);background:linear-gradient(90deg,transparent,var(--hair),transparent)}
-  .ornament i{color:var(--gold);font-size:9px;font-style:normal;letter-spacing:0;opacity:.85}
 
   /* ---------- hero ---------- */
   .hero{
@@ -97,7 +94,7 @@
     align-items:center;
     justify-content:flex-start;
     text-align:center;
-    padding:clamp(30px,5.4vh,56px) 24px 6px;
+    padding:clamp(30px,5.4vh,56px) 24px clamp(16px,3.4vw,26px);
     position:relative;
   }
   .hero h1{margin:18px 0 0;line-height:1;font-weight:400}
@@ -130,14 +127,10 @@
   }
   .hero-cta{
     display:grid;grid-template-columns:1fr 1fr;gap:10px;
-    width:100%;max-width:420px;margin:22px auto 0;
+    width:100%;max-width:420px;margin:26px auto 0;
   }
   .hero-cta .btn{width:100%;min-height:50px;padding:13px 10px;gap:8px;font-size:11px;letter-spacing:.14em}
   .hero-cta .btn .ico{width:17px;height:17px;flex:none}
-  .hero-note{
-    margin:11px 0 0;font-family:var(--sans);font-size:10.5px;
-    letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
-  }
   .hero-when{
     margin:26px 0 0;
     font-size:clamp(15px,4.2vw,18px);
@@ -156,6 +149,7 @@
     font-weight:400;
     letter-spacing:.06em;
   }
+  .section-head h2:first-child{margin-top:0}
   .section-head h2.script-head{
     font-family:"Cormorant Garamond",Georgia,serif;
     font-size:clamp(1.9rem,6.6vw,2.7rem);
@@ -187,8 +181,6 @@
   .sw.black{background:#000;border-color:rgba(255,255,255,.4)}
   .sw.gold{background:linear-gradient(150deg,#f4e0a6,#c39a45)}
   .sw.silver{background:linear-gradient(150deg,#f2f4f6,#9aa3ab)}
-  .inline-link{color:var(--gold-bright);text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:1px}
-  .inline-link:hover{border-bottom-color:var(--gold)}
   .count-line{
     margin:8px 0 0;padding-top:12px;border-top:1px solid var(--hair-soft);
     font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
@@ -202,7 +194,9 @@
   .glance-actions.two{grid-template-columns:1fr}
   @media (min-width:470px){.glance-actions.two{grid-template-columns:1fr 1fr}}
   .glance-actions .btn{width:100%}
-  .glance-more{margin:14px 0 0;text-align:center;font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+  .glance-actions.one{grid-template-columns:1fr}
+  .glance-actions .btn .ico{width:16px;height:16px;flex:none}
+  .glance-actions .btn.glance-btn{font-size:10.5px;letter-spacing:.06em;padding:13px 8px;gap:6px;flex-wrap:wrap;text-align:center}
 
   /* ---------- getting there ---------- */
   .map-frame{position:relative;display:block;border:1px solid var(--hair);padding:6px;background:rgba(255,255,255,.02);margin:0 0 26px;text-decoration:none}
@@ -237,8 +231,9 @@
 
   /* ---------- rsvp ---------- */
   .rsvp{max-width:620px;margin:0 auto}
-  .song-form{max-width:620px;margin:0 auto;display:grid;gap:20px}
   .rsvp-intro{margin:14px auto 0;max-width:none;color:var(--muted);font-style:italic;font-size:16.5px;line-height:1.5;text-wrap:balance}
+
+  .song-form{max-width:620px;margin:0 auto;display:grid;gap:20px}
   .rsvp form{display:grid;gap:20px}
   .field{display:grid;gap:8px}
   .field > label,.legend{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:400}
@@ -304,7 +299,6 @@
       <span class="names">Gem &amp; Jo's</span>
       <span class="forty gold-text">40th Birthday</span>
     </h1>
-    <div class="ornament" aria-hidden="true"><span></span><i>&#9670;</i><span></span></div>
     <div class="hero-cta">
       <a class="btn solid" href="#rsvp">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.8 5.4h16.4v9.9a2.1 2.1 0 0 1-2.1 2.1H9.9L5.3 21v-3.6H3.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.9 9h8.2M7.9 12.2h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -315,7 +309,6 @@
         <span>Send a song</span>
       </a>
     </div>
-    <p class="hero-note">RSVP by Thursday 31st December</p>
   </section>
 
   <section id="details" class="glance">
@@ -340,7 +333,12 @@
           <a class="btn" id="cal-google" href="#" target="_blank" rel="noopener">Add to calendar</a>
           <button class="btn" id="cal-ics" type="button">Apple or Outlook</button>
         </div>
-        <p class="glance-more"><a class="inline-link" href="#getting-there">Getting there, parking and trains</a></p>
+        <div class="glance-actions one">
+          <a class="btn glance-btn" href="#getting-there">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.6v13.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.6 12.4 12 17.8l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Getting there, parking and trains</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -349,9 +347,7 @@
     <div class="wrap">
       <div class="rsvp">
         <div class="section-head">
-          <p class="eyebrow">RSVP by Thursday 31st December</p>
           <h2 class="script-head gold-text">Will you be there?</h2>
-          <p class="rsvp-intro">Reply in a minute. The playlist box is just&nbsp;below.</p>
         </div>
 
         <form id="rsvp-form" novalidate>
@@ -475,7 +471,6 @@
     <div class="wrap">
       <p class="sign gold-text">Gem &amp; Jo</p>
       <p>Saturday 6th February 2027 · Hideaway, Surbiton</p>
-      <p>RSVP by Thursday 31st December</p>
       <div class="links">
         <a href="invite.jpg" download>Save the invite</a>
         <a id="share" href="#">Share the invite</a>
